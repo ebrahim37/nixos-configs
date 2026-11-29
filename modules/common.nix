@@ -150,7 +150,6 @@ in
 			ripgrep
 			screen
 			sops
-			(callPackage ../packages/talosctl.nix { })
 			(vim-full.customize {
 				name = "vim";
 				vimrcConfig.customRC = builtins.readFile (inputs.infra-template + "/cnc-shared/vimrc");

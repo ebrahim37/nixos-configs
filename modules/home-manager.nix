@@ -13,7 +13,6 @@
 		username = vars.user.username;
 		homeDirectory = "/home/${vars.user.username}";
 		stateVersion = osConfig.system.stateVersion;
-		sessionPath = [ "$HOME/scripts" ];
 		packages = with pkgs; [
 			foot
 			fuzzel
@@ -24,11 +23,6 @@
 			xdg-utils
 		];
 		file = {
-			".omp/agent/extensions" = {
-				source = inputs.infra-template + "/cnc-shared/home/.config/omp/extensions";
-				recursive = true;
-			};
-			".omp/shared.yml".source = inputs.infra-template + "/cnc-shared/home/.config/omp/shared.yml";
 			"scripts" = {
 				source = homeFiles + "/scripts";
 				recursive = true;
@@ -41,14 +35,27 @@
 				source = homeFiles + "/.config/nvim";
 				recursive = true;
 			};
-			".ssh/config".source = inputs.infra-template + "/cnc-shared/ssh_config";
+			".config/pi" = {
+				source = homeFiles + "/.config/pi";
+				recursive = true;
+			};
+			".ssh/config".source = inputs.infra-template + "/shared/cnc/files/ssh_config";
 		};
 	};
 
 	programs = {
 		bash = {
 			enable = true;
-			initExtra = ''
+			# these are available in non-login shells
+			bashrcExtra = ''
+				export PNPM_HOME="$HOME/.local/share/pnpm"
+				export PATH="$PATH:$PNPM_HOME/bin"
+				# prepend so ~/scripts/pi etc takes precedence
+				export PATH="$HOME/scripts:$PATH"
+				export npm_config_cache=/var/tmp/npm-cache
+			'';
+			# login shells only
+			profileExtra = ''
 				if [ -z "''${TMUX:-}" ] && { [ -n "''${SSH_TTY:-}" ] || [ "''${TERM:-}" = foot ]; }; then
 					if ! tmux has-session -t '=main' 2>/dev/null; then
 						exec tmux new-session -s main \
@@ -74,7 +81,8 @@
 					tmux attach-session -t "=$client_tmux_session"
 					exit
 				fi
-
+			'';
+			initExtra = ''
 				PS1='\[\e[31m\][\[\e[33m\]\u\[\e[32m\]@\[\e[34m\]\h \[\e[35m\]\W\[\e[31m\]]\[\e[m\]\$ '
 
 				__update_foot_title() {
@@ -84,7 +92,6 @@
 				PROMPT_COMMAND=(__update_foot_title "''${PROMPT_COMMAND[@]}")
 			'';
 			shellAliases = {
-				nvim = "nvi";
 				sc = "systemctl --user";
 				ssc = "sudo systemctl";
 				jc = "journalctl --user -u";
@@ -132,8 +139,15 @@
 			settings = {
 				main = {
 					font = "JetBrainsMono Nerd Font:size=11.5";
+					# so .profile attaches it to tmux like an ssh session
+					login-shell = "yes";
 				};
 				cursor.style = "beam";
+				# highlight alerted window in niri, and play bell sound
+				bell = {
+					urgent = "yes";
+					command = "${pkgs.pipewire}/bin/pw-play ${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/bell.oga";
+				};
 			};
 		};
 		git = {
@@ -155,7 +169,7 @@
 		};
 		tmux = {
 			enable = true;
-			extraConfig = builtins.readFile (inputs.infra-template + "/cnc-shared/home/.config/tmux/tmux.conf");
+			extraConfig = builtins.readFile (inputs.infra-template + "/shared/cnc/files/home/.config/tmux/tmux.conf");
 		};
 	};
 
@@ -263,8 +277,8 @@
 					Mod+B { spawn "firefox-devedition"; }
 					Mod+J { spawn "stremio-enhanced"; }
 					Mod+Return { spawn "footclient"; }
-					Mod+backslash { spawn "ssh-menu"; }
-					Mod+BackSpace { spawn "remote-nvim-menu"; }
+					Mod+backslash { spawn "~/scripts/ssh-menu"; }
+					Mod+BackSpace { spawn "~/scripts/remote-nvim-menu"; }
 					Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 					Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
 					Mod+F { maximize-column; }

@@ -8,7 +8,7 @@ if [[ "${1-}" == "--connect" ]]; then
 	# tailnet_ip intentionally expands locally before the command is sent
 	# shellcheck disable=SC2029
 	ssh "$hostname" \
-		"nohup ~/scripts/nvi \
+		"nohup nvim \
 		--cmd 'lua vim.g.clipboard = \"osc52\"' \
 		--headless \
 		--listen '$tailnet_ip:9321' \
@@ -16,7 +16,7 @@ if [[ "${1-}" == "--connect" ]]; then
 
 	sleep 1
 
-	exec nvi --server "$tailnet_ip:9321" --remote-ui
+	exec nvim --server "$tailnet_ip:9321" --remote-ui
 fi
 
 choice="$({
@@ -35,4 +35,4 @@ choice="$({
 read -r hostname tailnet_ip <<< "$choice"
 [[ -n "$hostname" && -n "$tailnet_ip" ]] || exit 0
 
-exec footclient -e remote-nvim-menu --connect "$hostname" "$tailnet_ip"
+exec footclient -e "$0" --connect "$hostname" "$tailnet_ip"

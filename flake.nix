@@ -2,7 +2,7 @@
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 		infra-template = {
-			url = "github:ebrahim37/infra-template";
+			url = "git+file:///home/ebrahim/infra-template2";
 			flake = false;
 		};
 		home-manager = {
@@ -36,8 +36,9 @@
 				let
 					homeFiles = nixpkgs.legacyPackages.${system}.runCommand "home-files" { } ''
 						mkdir -p "$out/.config" "$out/scripts"
-						cp -R ${infra-template}/cnc-shared/home/.config/nvim "$out/.config/nvim"
-						cp -R ${infra-template}/cnc-shared/scripts/common/. "$out/scripts/"
+						cp -R ${infra-template}/shared/cnc/files/home/.config/nvim "$out/.config/nvim"
+						cp -R ${infra-template}/shared/cnc/files/home/.config/pi "$out/.config/pi"
+						cp -R ${infra-template}/shared/cnc/files/scripts/common/. "$out/scripts/"
 						chmod -R u+w "$out"
 
 						cp -R ${./files}/. "$out/"

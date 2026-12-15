@@ -102,7 +102,6 @@ in
 				PermitRootLogin = "no";
 				PasswordAuthentication = false;
 				KbdInteractiveAuthentication = false;
-				X11Forwarding = true;
 			};
 		};
 		tailscale = {
@@ -117,16 +116,14 @@ in
 		locate.enable = true;
 	};
 
-	programs = {
-		nix-ld.enable = true;
-		ssh.setXAuthLocation = true;
-	};
+	programs.nix-ld.enable = true;
 
 	virtualisation.podman.enable = true;
 
 	environment = {
 		variables = {
-			EDITOR = "nvi";
+			EDITOR = "nvim";
+			VISUAL = "nvim";
 			SYSTEMD_PAGER = "cat";
 		};
 		systemPackages = with pkgs; [
@@ -145,20 +142,16 @@ in
 			ncdu
 			neovim
 			nodejs
-			omp
 			pnpm
 			ripgrep
-			screen
 			sops
 			(vim-full.customize {
 				name = "vim";
-				vimrcConfig.customRC = builtins.readFile (inputs.infra-template + "/cnc-shared/vimrc");
+				vimrcConfig.customRC = builtins.readFile (inputs.infra-template + "/shared/cnc/files/vimrc");
 			})
 			unrar
 			unzip
-			uv
 			waypipe
-			xauth
 		];
 	};
 
@@ -188,8 +181,8 @@ in
 			{
 				enc_priv_ssh_private_key = userSecret "0400" // { path = "/home/${userName}/.ssh/id_ed25519"; };
 				enc_priv_git_credentials = userSecret "0600" // { path = "/home/${userName}/.config/git/credentials"; };
-				enc_priv_croc_pass = userSecret "0400";
-				enc_priv_croc_secret = userSecret "0400";
+				enc_priv_croc_pass = userSecret "0400" // { path = "/run/secrets/croc_password"; };
+				enc_priv_croc_secret = userSecret "0400" // { path = "/run/secrets/croc_secret"; };
 				enc_priv_headscale_widget_token = userSecret "0400";
 				enc_priv_discord_widget_token = userSecret "0400";
 			};

@@ -146,6 +146,7 @@
 				# highlight alerted window in niri, and play bell sound
 				bell = {
 					urgent = "yes";
+					command-focused = "yes";
 					command = "${pkgs.pipewire}/bin/pw-play ${pkgs.sound-theme-freedesktop}/share/sounds/freedesktop/stereo/bell.oga";
 				};
 			};

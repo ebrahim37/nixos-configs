@@ -2,7 +2,7 @@
 	inputs = {
 		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 		infra-template = {
-			url = "git+file:///home/ebrahim/infra-template2";
+			url = "github:ebrahim37/infra";
 			flake = false;
 		};
 		home-manager = {

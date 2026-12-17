@@ -23,16 +23,16 @@
     "infra-template": {
       "flake": false,
       "locked": {
-        "lastModified": 1790206094,
-        "narHash": "sha256-U07dn5lS0jboL+PW0V3lS0BymMmNLtw658xSn2f2YQY=",
+        "lastModified": 1797498678,
+        "narHash": "sha256-ANAQMM1qAScgD3HuUgLjS064M9mLUeHpGQ8GDNpLPZ4=",
         "owner": "ebrahim37",
-        "repo": "infra-template",
-        "rev": "5d77cf92b37e270a4c2db2ddd2d841ce2c893460",
+        "repo": "infra",
+        "rev": "dab464a656bf3336568a9c39a72900eb8e38065f",
         "type": "github"
       },
       "original": {
         "owner": "ebrahim37",
-        "repo": "infra-template",
+        "repo": "infra",
         "type": "github"
       }
     },

@@ -121,6 +121,7 @@ in
 	virtualisation.podman.enable = true;
 
 	environment = {
+		shellAliases.ll = null; # would conflict with ~/scripts/ll (from infra repo)
 		variables = {
 			EDITOR = "nvim";
 			VISUAL = "nvim";

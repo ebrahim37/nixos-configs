@@ -8,4 +8,8 @@ echo "Pulling latest configuration..."
 git -C "$repo" pull --ff-only
 
 echo "Rebuilding NixOS for $host..."
-exec sudo nixos-rebuild switch --flake "$repo#$host" "$@"
+sudo nixos-rebuild switch --flake "$repo#$host" "$@"
+
+# switch only reruns home manager when its generation changes, so rerun it to restore missing files
+echo "Reapplying Home Manager..."
+sudo systemctl restart "home-manager-$(id -un).service"

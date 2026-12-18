@@ -20,9 +20,9 @@ if [[ "${1-}" == "--connect" ]]; then
 fi
 
 choice="$({
-	printf '1\tvps1c\t100.64.0.1\n'
-	printf '2\thomelabc\t100.64.0.2\n'
-	printf '3\toffsitec\t100.64.0.6\n'
+	printf '1\tvps1\t100.64.0.1\n'
+	printf '2\thomelab\t100.64.0.2\n'
+	printf '3\toffsite\t100.64.0.6\n'
 	printf '4\tpc-qemu\t100.64.0.21\n'
 	printf '5\tmba-utm\t100.64.0.22\n'
 } | fuzzel --dmenu \

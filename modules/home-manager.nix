@@ -39,7 +39,7 @@
 				source = homeFiles + "/.config/pi";
 				recursive = true;
 			};
-			".ssh/config".source = inputs.infra-template + "/shared/cnc/files/ssh_config";
+			".ssh/config".source = inputs.infra + "/shared/cnc/files/ssh_config";
 		};
 	};
 
@@ -170,7 +170,7 @@
 		};
 		tmux = {
 			enable = true;
-			extraConfig = builtins.readFile (inputs.infra-template + "/shared/cnc/files/home/.config/tmux/tmux.conf");
+			extraConfig = builtins.readFile (inputs.infra + "/shared/cnc/files/home/.config/tmux/tmux.conf");
 		};
 	};
 

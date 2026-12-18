@@ -17,7 +17,7 @@ sudo ./install.sh mba-utm /dev/vda USERNAME_HERE
 
 The username must match `vars.user.username` in `flake.nix`.
 
-After install, you can rebuild the config with `rebuild-nixos` and update flake inputs with `update-nixos`.
+After install, you can rebuild the config with `rebuild-nixos` and update flake inputs with `update-nixos` (or only some, e.g. `update-nixos infra`).
 
 To login to (self-hosted) tailnet, run `ts-login` script once.
 

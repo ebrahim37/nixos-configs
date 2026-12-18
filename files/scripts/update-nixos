@@ -1,14 +1,13 @@
 #!/bin/sh
+# usage: update-nixos [input...]  (no inputs updates all of them)
 set -eu
 
-host=$(hostname)
 repo=${NIXOS_CONFIG_DIR:-"$HOME/nixos-configs"}
 
 echo "Pulling latest configuration..."
 git -C "$repo" pull --ff-only
 
-echo "Updating all flake inputs in $repo..."
-nix flake update --flake "$repo"
+echo "Updating flake inputs in $repo: ${*:-all}..."
+nix flake update --flake "$repo" "$@"
 
-echo "Rebuilding NixOS for $host..."
-exec sudo nixos-rebuild switch --flake "$repo#$host" "$@"
+exec "$(dirname "$0")/rebuild-nixos"

@@ -148,7 +148,7 @@ in
 			sops
 			(vim-full.customize {
 				name = "vim";
-				vimrcConfig.customRC = builtins.readFile (inputs.infra-template + "/shared/cnc/files/vimrc");
+				vimrcConfig.customRC = builtins.readFile (inputs.infra + "/shared/cnc/files/vimrc");
 			})
 			unrar
 			unzip

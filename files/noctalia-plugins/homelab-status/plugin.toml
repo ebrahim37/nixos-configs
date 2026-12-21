@@ -5,17 +5,13 @@ plugin_api = 3
 author = "ebrahim"
 license = "MIT"
 icon = "server"
-description = "Tailnet device and Discord voice-call status."
-tags = [ "homelab", "headscale", "discord" ]
+description = "Tailnet device status."
+tags = [ "homelab", "headscale" ]
 dependencies = []
 
 [[widget]]
 id = "tailnet"
 entry = "tailnet-widget.luau"
-
-[[widget]]
-id = "discord"
-entry = "discord-widget.luau"
 
 [[service]]
 id = "poller"

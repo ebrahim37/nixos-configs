@@ -5,7 +5,6 @@ enable_sounds = true
 center = []
 end = [
     "tailnet-status",
-    "discord-status",
     "media",
     "tray",
     "clipboard",
@@ -188,9 +187,6 @@ enabled = false
 
 [widget.date]
 format = "{:%A %B %d}"
-
-[widget.discord-status]
-type = "ebrahim/homelab-status:discord"
 
 [widget.launcher]
 enabled = false

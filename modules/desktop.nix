@@ -61,7 +61,6 @@
 		};
 		systemPackages = with pkgs; [
 			bibata-cursors
-			feishin
 			file-roller
 			imv
 			nautilus

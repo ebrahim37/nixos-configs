@@ -23,17 +23,29 @@
     "infra": {
       "flake": false,
       "locked": {
-        "lastModified": 1797833879,
-        "narHash": "sha256-sG4WbobUjzrETanx0NKeV7MYtm2KfiBHYLNddyB2maQ=",
+        "lastModified": 1798365147,
+        "narHash": "sha256-pnABdL8CPLhgO3ss7zr7M5LseRfMjgAjTZtFXIJRYoo=",
         "owner": "ebrahim37",
         "repo": "infra",
-        "rev": "51c5d44f47e039d464f83d34b610ebd29fd4308d",
+        "rev": "8dabb4f57cdb1f2183be75bfeef35600464746d6",
         "type": "github"
       },
       "original": {
         "owner": "ebrahim37",
         "repo": "infra",
         "type": "github"
+      }
+    },
+    "infra-bin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-MuWpBNJeapsZalKyVuO0iBsvL4taU5pxxB+lMxLtKRY=",
+        "type": "file",
+        "url": "https://github.com/ebrahim37/infra/releases/download/latest/SHA256SUMS"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/ebrahim37/infra/releases/download/latest/SHA256SUMS"
       }
     },
     "nixpkgs": {
@@ -88,6 +100,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "infra": "infra",
+        "infra-bin": "infra-bin",
         "nixpkgs": "nixpkgs",
         "noctalia": "noctalia",
         "sops-nix": "sops-nix"

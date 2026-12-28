@@ -98,10 +98,23 @@ in
 	services = {
 		openssh = {
 			enable = true;
+			# post-quantum only
+			hostKeys = [
+				{
+					type = "mldsa44-ed25519";
+					path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+				}
+			];
 			settings = {
 				PermitRootLogin = "no";
 				PasswordAuthentication = false;
 				KbdInteractiveAuthentication = false;
+				KexAlgorithms = [
+					"mlkem768x25519-sha256"
+					"sntrup761x25519-sha512"
+					"sntrup761x25519-sha512@openssh.com"
+				];
+				PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
 			};
 		};
 		tailscale = {

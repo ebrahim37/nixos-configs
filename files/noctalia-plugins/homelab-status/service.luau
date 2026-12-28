@@ -1,5 +1,8 @@
 local HEADSCALE_URL = "https://headscale.ebra.dev/api/v1/node"
 local HEADSCALE_TOKEN_FILE = "/run/secrets/enc_priv_headscale_widget_token"
+-- comma separated node names, any node in neither list is ignored
+local EXPECTED_UP_FILE = "/run/secrets/enc_priv_tailnet_expected_up"
+local EXPECTED_DOWN_FILE = "/run/secrets/enc_priv_tailnet_expected_down"
 local POLL_INTERVAL_MS = 30000
 
 local headscalePending = false
@@ -18,6 +21,43 @@ local function readToken(path)
   return token, nil
 end
 
+local function readNames(path)
+  local content, err = noctalia.readFile(path)
+  if content == nil then
+    return nil, err or ("could not read " .. path)
+  end
+
+  local names = {}
+  for entry in string.gmatch(content, "[^,]+") do
+    local name = noctalia.string.trim(entry)
+    if name ~= "" then
+      table.insert(names, name)
+    end
+  end
+  return names, nil
+end
+
+local function findUnexpected(peers, expectedUp, expectedDown)
+  local connected = {}
+  for _, peer in ipairs(peers) do
+    connected[peer.name] = peer.connected
+  end
+
+  -- a node missing from headscale counts as down
+  local unexpected = {}
+  for _, name in ipairs(expectedUp) do
+    if not connected[name] then
+      table.insert(unexpected, { name = name, connected = false })
+    end
+  end
+  for _, name in ipairs(expectedDown) do
+    if connected[name] then
+      table.insert(unexpected, { name = name, connected = true })
+    end
+  end
+  return unexpected
+end
+
 local function ipSortValue(peer)
   local ip = peer.ip or ""
   local lastOctet = string.match(ip, "(%d+)$")
@@ -34,6 +74,18 @@ local function pollTailnet()
     noctalia.state.set("tailnet", {
       status = "error",
       message = tokenError,
+      peers = {},
+      updatedAt = os.time(),
+    })
+    return
+  end
+
+  local expectedUp, upError = readNames(EXPECTED_UP_FILE)
+  local expectedDown, downError = readNames(EXPECTED_DOWN_FILE)
+  if expectedUp == nil or expectedDown == nil then
+    noctalia.state.set("tailnet", {
+      status = "error",
+      message = upError or downError,
       peers = {},
       updatedAt = os.time(),
     })
@@ -98,6 +150,7 @@ local function pollTailnet()
     noctalia.state.set("tailnet", {
       status = "ok",
       peers = peers,
+      unexpected = findUnexpected(peers, expectedUp, expectedDown),
       updatedAt = os.time(),
     })
   end)

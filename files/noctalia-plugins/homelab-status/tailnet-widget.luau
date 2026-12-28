@@ -1,38 +1,41 @@
 local state = noctalia.state.get("tailnet") or { status = "loading", peers = {} }
 
+local RED = "#FF949D"
+local GREEN = "#21FEC0"
+
 local function render()
-  local peers = state.peers or {}
-  local online = 0
-  local tooltip = {}
-
-  for _, peer in ipairs(peers) do
-    if peer.connected then
-      online = online + 1
-    end
-    table.insert(tooltip, peer.name .. (peer.connected and "  UP" or "  DOWN"))
-  end
-
-  barWidget.setVisible(true)
-  barWidget.setGlyph("network")
-  barWidget.setGlyphColor(state.status == "error" and "#FF949D" or "on_surface")
+  local children = {
+    ui.glyph({ key = "icon", name = "network", color = state.status == "error" and RED or "on_surface" }),
+  }
+  local tooltip
 
   if state.status == "loading" then
-    barWidget.setText("…")
-    barWidget.setColor("on_surface_variant")
-    barWidget.setTooltip("Loading tailnet devices")
+    table.insert(children, ui.label({ key = "status", text = "…", color = "on_surface_variant" }))
+    tooltip = "Loading tailnet devices"
   elseif state.status == "error" then
-    barWidget.setText("ERR")
-    barWidget.setColor("#FF949D")
-    barWidget.setTooltip("Tailnet: " .. tostring(state.message or "request failed"))
+    table.insert(children, ui.label({ key = "status", text = "ERR", color = RED }))
+    tooltip = "Tailnet: " .. tostring(state.message or "request failed")
   else
-    barWidget.setText(tostring(online) .. "/" .. tostring(#peers))
-    barWidget.setColor(online == #peers and "#21FEC0" or "on_surface")
-    if #tooltip == 0 then
-      barWidget.setTooltip("No tailnet devices")
-    else
-      barWidget.setTooltip(table.concat(tooltip, "\n"))
+    -- only nodes that aren't in their expected state are shown in the bar
+    for _, node in ipairs(state.unexpected or {}) do
+      table.insert(children, ui.label({
+        key = "node-" .. node.name,
+        text = node.name,
+        color = node.connected and GREEN or RED,
+      }))
     end
+
+    local lines = {}
+    for _, peer in ipairs(state.peers or {}) do
+      table.insert(lines, peer.name .. (peer.connected and "  UP" or "  DOWN"))
+    end
+    tooltip = #lines == 0 and "No tailnet devices" or table.concat(lines, "\n")
   end
+
+  local container = barWidget.isVertical() and ui.column or ui.row
+  barWidget.setVisible(true)
+  barWidget.render(container({ gap = 6, align = "center" }, children))
+  barWidget.setTooltip(tooltip)
 end
 
 noctalia.state.watch("tailnet", function(value)

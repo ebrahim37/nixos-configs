@@ -158,7 +158,7 @@
 					name = vars.user.name;
 					email = vars.user.gitEmail;
 				};
-				credential.helper = "store --file ~/.config/git/credentials";
+				credential."https://github.com".helper = "!f() { echo username=ebrahim37; echo password=$(cat /run/secrets/enc_priv_github_token); }; f";
 				init.defaultBranch = "main";
 				push.autoSetupRemote = true;
 			};

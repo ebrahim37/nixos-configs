@@ -183,7 +183,7 @@ in
 			{
 				enc_priv_ssh_private_key = userSecret "0400" // { path = "/home/${userName}/.ssh/id_ed25519"; };
 				enc_priv_ssh_private_key2 = userSecret "0400" // { path = "/home/${userName}/.ssh/id_mldsa44_ed25519"; };
-				enc_priv_git_credentials = userSecret "0600" // { path = "/home/${userName}/.config/git/credentials"; };
+				enc_priv_github_token = userSecret "0400";
 				enc_priv_croc_pass = userSecret "0400" // { path = "/run/secrets/croc_password"; };
 				enc_priv_croc_secret = userSecret "0400" // { path = "/run/secrets/croc_secret"; };
 				enc_priv_headscale_widget_token = userSecret "0400";

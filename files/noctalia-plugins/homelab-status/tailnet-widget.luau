@@ -1,7 +1,7 @@
 local state = noctalia.state.get("tailnet") or { status = "loading", peers = {} }
 
 local RED = "#FF949D"
-local GREEN = "#21FEC0"
+local GREEN = "#3DFF5C"
 
 local function render()
   local children = {

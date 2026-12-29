@@ -152,6 +152,8 @@ in
 			cryptsetup
 			ethtool
 			eza
+			# for pi
+			fd
 			git
 			http-server
 			kicad

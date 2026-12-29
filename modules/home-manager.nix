@@ -184,7 +184,7 @@
 				PartOf = [ "noctalia.service" ];
 			};
 			Service = {
-				ExecStart = "${pkgs.ntfy-sh}/bin/ntfy subscribe --from-config";
+				ExecStart = "${pkgs.ntfy-sh}/bin/ntfy subscribe --config ${osConfig.sops.templates."ntfy-client.yml".path} --from-config";
 				Restart = "always";
 				RestartSec = 5;
 			};
@@ -196,7 +196,6 @@
 	xdg = {
 		enable = true;
 		configFile = {
-			"ntfy/client.yml".source = ../files/ntfy-client.yml;
 			"noctalia/config.toml".source = ../files/noctalia-config.toml;
 			"niri/config.kdl".text = ''
 				input {

@@ -1,4 +1,5 @@
 {
+	config,
 	inputs,
 	pkgs,
 	vars,
@@ -199,9 +200,21 @@ in
 				enc_priv_github_token = userSecret "0400";
 				enc_priv_croc_pass = userSecret "0400" // { path = "/run/secrets/croc_password"; };
 				enc_priv_croc_secret = userSecret "0400" // { path = "/run/secrets/croc_secret"; };
+				enc_priv_ntfy_token = userSecret "0400" // { path = "/run/secrets/ntfy_token"; };
 				enc_priv_headscale_widget_token = userSecret "0400";
 				enc_priv_tailnet_expected_up = userSecret "0400";
 				enc_priv_tailnet_expected_down = userSecret "0400";
 			};
+		templates."ntfy-client.yml" = {
+			owner = userName;
+			content = builtins.toJSON {
+				default-host = "https://ntfy.ebra.dev";
+				default-token = config.sops.placeholder.enc_priv_ntfy_token;
+				subscribe = map (topic: {
+					inherit topic;
+					command = "$HOME/scripts/ntfy-noctalia-notify";
+				}) [ "email" "monitor" "omp" ];
+			};
+		};
 	};
 }

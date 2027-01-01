@@ -1,11 +1,19 @@
 {
-	homeFiles,
 	inputs,
+	lib,
 	osConfig,
 	pkgs,
 	vars,
 	...
 }:
+let
+	cnc = inputs.infra + "/shared/cnc/files";
+	piConfig = cnc + "/home/.config/pi";
+	scriptFiles = dir:
+		lib.mapAttrs' (
+			name: _: lib.nameValuePair "scripts/${name}" { source = dir + "/${name}"; }
+		) (builtins.readDir dir);
+in
 {
 	dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
@@ -22,21 +30,17 @@
 			(python3.withPackages (pythonPackages: [ pythonPackages.dbus-python ]))
 			xdg-utils
 		];
-		file = {
-			"scripts" = {
-				source = homeFiles + "/scripts";
-				recursive = true;
-			};
+		file = scriptFiles (cnc + "/scripts/common") // scriptFiles ../files/scripts // {
 			".local/share/noctalia/plugins/homelab-status" = {
 				source = ../files/noctalia-plugins/homelab-status;
 				recursive = true;
 			};
 			".config/nvim" = {
-				source = homeFiles + "/.config/nvim";
+				source = inputs.infra + "/shared/cnc/files/home/.config/nvim";
 				recursive = true;
 			};
 			".config/pi" = {
-				source = homeFiles + "/.config/pi";
+				source = piConfig;
 				recursive = true;
 			};
 			".ssh/config".source = inputs.infra + "/shared/cnc/files/ssh_config";
@@ -49,9 +53,10 @@
 			# these are available in non-login shells
 			bashrcExtra = ''
 				export PNPM_HOME="$HOME/.local/share/pnpm"
-				export PATH="$PATH:$PNPM_HOME/bin"
-				# prepend so ~/scripts/pi etc takes precedence
-				export PATH="$HOME/scripts:$PATH"
+				export PATH="$HOME/scripts:$PNPM_HOME/bin:$PATH"
+				export CROC_BIN="${pkgs.croc}/bin/croc"
+				export CROC_SECRETS_DIR=/run/secrets
+				export PI_CODING_AGENT_DIR="$HOME/.config/pi"
 				export npm_config_cache=/var/tmp/npm-cache
 			'';
 			# login shells only
@@ -277,8 +282,8 @@
 					Mod+B { spawn "firefox-devedition"; }
 					Mod+J { spawn "stremio-enhanced"; }
 					Mod+Return { spawn "footclient"; }
-					Mod+backslash { spawn "~/scripts/ssh-menu"; }
-					Mod+BackSpace { spawn "~/scripts/remote-nvim-menu"; }
+					Mod+backslash { spawn "/home/${vars.user.username}/scripts/ssh-menu"; }
+					Mod+BackSpace { spawn "/home/${vars.user.username}/scripts/remote-nvim-menu"; }
 					Mod+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 					Mod+V { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
 					Mod+F { maximize-column; }

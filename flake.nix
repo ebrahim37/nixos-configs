@@ -38,23 +38,9 @@
 			};
 			mkHost =
 				hostName: system:
-				let
-					homeFiles = nixpkgs.legacyPackages.${system}.runCommand "home-files" { } ''
-						mkdir -p "$out/.config" "$out/scripts"
-						cp -R ${infra}/shared/cnc/files/home/.config/nvim "$out/.config/nvim"
-						cp -R ${infra}/shared/cnc/files/home/.config/pi "$out/.config/pi"
-						cp -R ${infra}/shared/cnc/files/scripts/common/. "$out/scripts/"
-						chmod -R u+w "$out"
-
-						cp -R ${./files}/. "$out/"
-						find "$out/scripts" -type f -exec chmod 0755 {} +
-					'';
-					specialArgs = {
-						inherit homeFiles inputs vars;
-					};
-				in
 				nixpkgs.lib.nixosSystem {
-					inherit specialArgs system;
+					inherit system;
+					specialArgs = { inherit inputs vars; };
 					modules = [
 						sops-nix.nixosModules.sops
 						home-manager.nixosModules.home-manager
@@ -66,7 +52,7 @@
 								useGlobalPkgs = true;
 								useUserPackages = true;
 								backupFileExtension = "hm-backup";
-								extraSpecialArgs = specialArgs;
+								extraSpecialArgs = { inherit inputs vars; };
 								sharedModules = [ inputs.noctalia.homeModules.default ];
 								users.${vars.user.username} = import ./modules/home-manager.nix;
 							};

@@ -7,6 +7,7 @@
 }:
 let
 	userName = vars.user.username;
+	cnc = inputs.infra + "/shared/cnc/files";
 in
 {
 	nixpkgs.config.allowUnfree = true;
@@ -135,7 +136,7 @@ in
 	virtualisation.podman.enable = true;
 
 	environment = {
-		shellAliases.ll = null; # would conflict with ~/scripts/ll (from infra repo)
+		shellAliases.ll = null; # provided by ~/scripts/ll
 		variables = {
 			EDITOR = "nvim";
 			VISUAL = "nvim";
@@ -148,7 +149,6 @@ in
 			bubblewrap
 			claude-code
 			codex
-			croc
 			cryptsetup
 			ethtool
 			eza
@@ -165,7 +165,7 @@ in
 			sops
 			(vim-full.customize {
 				name = "vim";
-				vimrcConfig.customRC = builtins.readFile (inputs.infra + "/shared/cnc/files/vimrc");
+				vimrcConfig.customRC = builtins.readFile (cnc + "/vimrc");
 			})
 			unrar
 			unzip
@@ -214,7 +214,7 @@ in
 				default-token = config.sops.placeholder.enc_priv_ntfy_token;
 				subscribe = map (topic: {
 					inherit topic;
-					command = "$HOME/scripts/ntfy-noctalia-notify";
+					command = "/home/${userName}/scripts/ntfy-noctalia-notify";
 				}) [ "email" "monitor" "omp" ];
 			};
 		};

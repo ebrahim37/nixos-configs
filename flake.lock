@@ -23,11 +23,11 @@
     "infra": {
       "flake": false,
       "locked": {
-        "lastModified": 1798780227,
-        "narHash": "sha256-K/PtQIVXI6l8/fm/RZZfuTPyj8/qTra9oe2R/6yDYcE=",
+        "lastModified": 1798788348,
+        "narHash": "sha256-vDJSgp+Y/GJI9ZAq6wJloEPDs7cCMPqpAKS1S4C8JcE=",
         "owner": "ebrahim37",
         "repo": "infra",
-        "rev": "8e8168cff9c07152bcc2d095e353acc02c8fe6bd",
+        "rev": "67644c5545db7e4250635df12abefa89c14cf840",
         "type": "github"
       },
       "original": {
@@ -39,7 +39,7 @@
     "infra-bin": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-ypSUCUf3DVUWPBUta0oUlUhhtQKoACS0ANmBmPt5LVs=",
+        "narHash": "sha256-9SMu1xv7WBcCF2q7j/Ll4s47JW5zHMpkzU5DGGORuiw=",
         "type": "file",
         "url": "https://github.com/ebrahim37/infra/releases/download/latest/SHA256SUMS"
       },

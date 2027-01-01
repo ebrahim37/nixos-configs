@@ -238,6 +238,11 @@ in
 
 				prefer-no-csd
 
+				debug {
+					// let external links focus the firefox window that receives the tab
+					honor-xdg-activation-with-invalid-serial
+				}
+
 				cursor {
 					xcursor-theme "Bibata-Modern-Ice"
 					xcursor-size 24

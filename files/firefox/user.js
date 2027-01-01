@@ -1,6 +1,9 @@
 // open every new tab immediately to the right of the active tab
 user_pref("browser.tabs.insertAfterCurrent", true);
 
+// automation test mode bypasses native window activation for external links
+user_pref("focusmanager.testmode", false);
+
 // keep the pointer visible while typing on every desktop platform
 user_pref("ui.hideCursorWhileTyping", 0);
 
